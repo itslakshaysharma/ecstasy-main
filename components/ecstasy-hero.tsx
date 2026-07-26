@@ -43,7 +43,7 @@ export function EcstasyHero() {
   }, [])
 
   return (
-    <main className="relative min-h-svh overflow-x-hidden bg-background text-foreground">
+    <div className="relative overflow-x-hidden bg-background text-foreground">
       <section
         aria-label="Ecstasy — a tribute to college friendship"
         className={`hero-stage relative h-svh overflow-hidden ${loaded ? 'is-loaded' : ''}`}
@@ -77,21 +77,9 @@ export function EcstasyHero() {
         <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5 text-[10px] uppercase tracking-wide md:p-8">
           <p>Batch<br />Collection</p>
           <p className="hidden text-center md:block">Keep the nights.<br />Remember the names.</p>
-          <a href="#memories" className="border-b border-current pb-1 transition-opacity hover:opacity-60">
+          <a href="#opposites" className="border-b border-current pb-1 transition-opacity hover:opacity-60">
             Enter archive
           </a>
-        </div>
-      </section>
-
-      <section id="memories" className="tagline-section relative z-20 flex min-h-svh items-center justify-center px-6 py-24 text-center">
-        <div className="tagline-content mx-auto flex max-w-6xl flex-col items-center gap-6">
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-muted-foreground">Ecstasy, class of forever</p>
-          <h2 className="text-balance font-mono text-6xl uppercase leading-[0.9] tracking-tight md:text-8xl lg:text-9xl">
-            College days.<br />Forever ours.
-          </h2>
-          <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            The nights blurred. The friendships didn&apos;t.
-          </p>
         </div>
       </section>
 
@@ -141,6 +129,6 @@ export function EcstasyHero() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

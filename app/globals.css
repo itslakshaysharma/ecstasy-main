@@ -398,3 +398,182 @@ body {
     transition: none;
   }
 }
+
+/* ---------- shared film grain ---------- */
+
+.grain::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  content: '';
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- gradient bridge between hero and section two ---------- */
+
+.gradient-bridge {
+  height: 70svh;
+  margin-top: -1px;
+  background:
+    radial-gradient(
+      100% 80% at 50% 42%,
+      color-mix(in srgb, var(--primary) 62%, transparent),
+      color-mix(in srgb, var(--primary) 0%, transparent) 68%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--background) 0%,
+      color-mix(in srgb, var(--primary) 30%, var(--background)) 44%,
+      color-mix(in srgb, var(--primary) 12%, var(--background)) 72%,
+      var(--background) 100%
+    );
+}
+
+/* ---------- draggable stickers ---------- */
+
+.sticker-field {
+  touch-action: none;
+}
+
+.sticker {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow 200ms ease, filter 200ms ease;
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, #000 55%, transparent));
+}
+
+.sticker:active,
+.sticker[data-dragging='true'] {
+  cursor: grabbing;
+  z-index: 40;
+  filter: drop-shadow(0 14px 20px color-mix(in srgb, #000 70%, transparent));
+}
+
+.sticker-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sticker--cream .sticker-body {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.sticker--outline .sticker-body {
+  background: transparent;
+  color: var(--foreground);
+  backdrop-filter: blur(3px);
+}
+
+.sticker--round .sticker-body {
+  border-radius: 999px;
+}
+
+.sticker--photo {
+  padding: 0.4rem 0.4rem 1.4rem;
+  border: 2px solid var(--foreground);
+  background: var(--foreground);
+}
+
+.sticker--photo img {
+  display: block;
+  width: 7.5rem;
+  height: 6rem;
+  object-fit: cover;
+  filter: sepia(0.35) saturate(1.5) contrast(1.08);
+}
+
+/* ---------- warhol word reveal ---------- */
+
+.reveal-word {
+  color: color-mix(in srgb, var(--foreground) 15%, var(--background));
+  transition: color 260ms ease, opacity 260ms ease;
+}
+
+.reveal-word[data-lit='true'] {
+  color: var(--foreground);
+}
+
+/* ---------- expo tunnel ---------- */
+
+.tunnel {
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.tunnel-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(38vw, 26rem);
+  margin: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.tunnel-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+  box-shadow: 0 2rem 4rem color-mix(in srgb, #000 60%, transparent);
+}
+
+/* ---------- marquee ---------- */
+
+.marquee {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee-slide 26s linear infinite;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- editor canvas ---------- */
+
+.editor-canvas {
+  background-color: #e9e7e4;
+  background-image: radial-gradient(circle, #c9c5c0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.slot-empty {
+  border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.slot-over {
+  border-style: solid;
+  border-color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
